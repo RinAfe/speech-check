@@ -7,7 +7,8 @@ import wave
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from acoustic import PROJECT, check_wav
+from speechcheck.acoustic import check_wav
+from speechcheck.paths import PROJECT
 
 
 def pcm_hash(path):

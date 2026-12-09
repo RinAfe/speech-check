@@ -4,8 +4,12 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from detect import AcousticModel, Model, PROJECT, SetLogLevel, normalize
-from recording import RecordingDetector
+from vosk import Model, SetLogLevel
+
+from speechcheck.acoustic import AcousticModel
+from speechcheck.echo import normalize
+from speechcheck.paths import LEXICON, PROJECT
+from speechcheck.recording import RecordingDetector
 
 
 def measure(model_path):
@@ -18,7 +22,7 @@ def measure(model_path):
         raise ValueError("Обнаружены повторяющиеся записи")
     asr = Model(str(PROJECT / "models/vosk-model-small-ru-0.22"))
     audio = AcousticModel(model_path)
-    lexicon = {normalize(w) for w in (PROJECT / "words.txt").read_text().split()}
+    lexicon = {normalize(w) for w in LEXICON.read_text().split()}
     detector = RecordingDetector(asr, audio, lexicon)
     counts = {"obscene": Counter(), "neutral": Counter()}
     details = []

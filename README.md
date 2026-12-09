@@ -2,6 +2,20 @@
 
 Программа принимает речь, печатает транскрипцию и выделяет интервалы отдельных обсценных слов в секундах от начала записи. После нажатия «Стоп» русскую транскрипцию строит GigaAM v4. Vosk уточняет границы слов и даёт вторую гипотезу, акустический классификатор сравнивает звук с образцами, а Reverb и TitaNet оценивают смены говорящих. Все вычисления выполняются локально на CPU.
 
+## Структура проекта
+
+| Каталог | Назначение |
+|---|---|
+| [speechcheck/](speechcheck/) | Движок распознавания, словарь, разметка времени и командная строка |
+| [apps/macos/](apps/macos/) | Окно записи и прослушивания для macOS, скрипт сборки |
+| [apps/web/](apps/web/) | HTTP-сервер и браузерный интерфейс для Docker |
+| [training/](training/) | Загрузка обучающих записей, синтез примеров и обучение классификаторов |
+| [tests/](tests/) | Проверки распознавания и оценка на размеченных фразах |
+| [models/](models/) | Обученные модели и каталог для скачиваемых весов |
+| [corpus/](corpus/) и [demo/](demo/) | Корпус с атрибуцией, отчёты и демонстрационные WAV |
+| [scripts/](scripts/) | Загрузка предобученных моделей |
+| [docs/CODE.md](docs/CODE.md) | Разбор реализации для защиты проекта |
+
 ## Первый запуск после клонирования
 
 Команды выполняются из корня репозитория. Акустические образцы проекта уже находятся в `models/`. Для запуска Docker или приложения macOS один раз скачайте готовые модели речи и разделения голосов.
@@ -9,7 +23,7 @@
 ```sh
 curl -fL --retry 2 https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip -o models/ru.zip
 unzip -qo models/ru.zip -d models
-sh mac/get_models.sh
+sh scripts/get_models.sh
 ```
 
 Далее используйте раздел «Запуск в Docker». Для нативного приложения выполните шаги раздела «Установка на другом Mac».
@@ -20,7 +34,7 @@ sh mac/get_models.sh
 
 Для статуса «Обнаружен мат» в списке показано распознанное слово. Кнопка с временем воспроизводит слово с запасом до 0,45 с перед ним и до 0,65 с после. Запись длиной до двух секунд проигрывается целиком. Если есть только акустические признаки, приложение сообщает, что точное слово определить не удалось. При пустой транскрипции оно предлагает повторить запись.
 
-Приложение использует Python и модели из соседних папок проекта. Держите его рядом с `detect.py`. Для пересборки из исходников на этом Mac выполните `sh mac/build.sh`.
+Приложение использует Python и модели из соседних папок проекта. Держите его рядом с `detect.py`. Для пересборки из исходников на этом Mac выполните `sh apps/macos/build.sh`.
 
 ## Запуск в Docker
 
@@ -45,18 +59,18 @@ docker compose up --build -d --wait
 Откройте Терминал и выполните команды по очереди. Окружение, русская модель и обученная акустическая модель уже лежат в проекте.
 
 ```sh
-.venv/bin/python detect.py demo/positive.wav
-.venv/bin/python detect.py demo/negative.wav
-.venv/bin/python check_demo.py
+.venv/bin/python -m speechcheck demo/positive.wav
+.venv/bin/python -m speechcheck demo/negative.wav
+.venv/bin/python -m tests.check_demo
 ```
 
-В первой записи звучит «Ебанный в рот», во второй — «Жеванный крот». Это контрольные фразы синтезатора Milena. Для полного прогона на записях людей, синтезе, шуме и диалогах выполните `.venv/bin/python qa_recording.py`. [Результаты и ограничения](corpus/APP-QA.md).
+В первой записи звучит «Ебанный в рот», во второй — «Жеванный крот». Это контрольные фразы синтезатора Milena. Для полного прогона на записях людей, синтезе, шуме и диалогах выполните `.venv/bin/python -m tests.qa_recording`. [Результаты и ограничения](corpus/APP-QA.md).
 
 Для собственной записи экспортируйте звук из «Диктофона» и подставьте путь вместо `запись.m4a`. Утилита macOS приведёт его к формату программы.
 
 ```sh
 afconvert -f WAVE -d LEI16@16000 -c 1 "запись.m4a" "речь.wav"
-.venv/bin/python detect.py "речь.wav"
+.venv/bin/python -m speechcheck "речь.wav"
 ```
 
 Для сохранения разметки добавьте `> результат.jsonl` к команде распознавания. Каждая строка файла содержит отдельный завершённый сегмент. Для прослушивания демонстрационной записи на Mac доступна команда `afplay demo/positive.wav`.
@@ -83,11 +97,11 @@ afconvert -f WAVE -d LEI16@16000 -c 1 "запись.m4a" "речь.wav"
 ```sh
 mkdir -p data/train/obscene data/train/neutral
 # Сначала поместите размеченные WAV в эти папки.
-.venv/bin/python acoustic.py data/train models/my_voice.npz
-.venv/bin/python detect.py "речь.wav" --acoustic models/my_voice.npz
+.venv/bin/python -m training.train_acoustic data/train models/my_voice.npz
+.venv/bin/python -m speechcheck "речь.wav" --acoustic models/my_voice.npz
 ```
 
-В пользовательскую модель входят только примеры из переданной папки. Для каждой нужной словоформы добавьте записи нескольких произношений и строку в `words.txt`. Словарь сравнивает целые слова, игнорируя регистр и различие между «ё» и «е». Например, «корабля» и «рубля» не совпадут со словом «бля». Словарь стартовый, покрытие зависит от собранной лексики.
+В пользовательскую модель входят только примеры из переданной папки. Для каждой нужной словоформы добавьте записи нескольких произношений и строку в `speechcheck/words.txt`. Словарь сравнивает целые слова, игнорируя регистр и различие между «ё» и «е». Например, «корабля» и «рубля» не совпадут со словом «бля». Словарь стартовый, покрытие зависит от собранной лексики.
 
 5. **Проверьте границы вручную.** Для валидации и теста оставляйте целые фразы, включая полностью нейтральные. В аудиоредакторе отметьте время начала и конца каждого обсценного слова *до просмотра предсказаний*. Сохраните рядом с WAV файл `labels.json` следующего вида. Числа ниже иллюстрируют формат.
 
@@ -99,8 +113,8 @@ mkdir -p data/train/obscene data/train/neutral
 ```
 
 ```sh
-.venv/bin/python evaluate.py data/validation/labels.json --acoustic models/my_voice.npz
-.venv/bin/python evaluate.py data/test/labels.json --acoustic models/my_voice.npz
+.venv/bin/python -m tests.evaluate data/validation/labels.json --acoustic models/my_voice.npz
+.venv/bin/python -m tests.evaluate data/test/labels.json --acoustic models/my_voice.npz
 ```
 
 Автоматический флаг засчитывается при совпадении с ручным интервалом по IoU не ниже 0,5. IoU равен длительности пересечения, поделённой на длительность объединения. Каждое слово можно засчитать один раз.
@@ -114,15 +128,11 @@ mkdir -p data/train/obscene data/train/neutral
 
 ## Работа с потоком
 
-`detect.py -` читает стандартный ввод порциями по 250 мс. Производитель передаёт сырой PCM16 little-endian, моно, 16000 Гц. Программа печатает результат сразу после того, как Vosk завершит сегмент, и обрабатывает последний остаток при закрытии потока. Таким способом можно подключить источник звука или проверить поток на демофайле.
+`python -m speechcheck -` читает стандартный ввод порциями по 250 мс. Производитель передаёт сырой PCM16 little-endian, моно, 16000 Гц. Программа печатает результат сразу после того, как Vosk завершит сегмент, и обрабатывает последний остаток при закрытии потока. Таким способом можно подключить источник звука или проверить поток на демофайле.
 
 ```sh
-.venv/bin/python -c 'import wave,sys; w=wave.open("demo/positive.wav"); sys.stdout.buffer.write(w.readframes(w.getnframes()))' | .venv/bin/python detect.py -
+.venv/bin/python -c 'import wave,sys; w=wave.open("demo/positive.wav"); sys.stdout.buffer.write(w.readframes(w.getnframes()))' | .venv/bin/python -m speechcheck -
 ```
-
-## Из чего состоит проект
-
-Разбор формул, переменных и хода выполнения есть в [разборе кода](CODE.md). Основной разбор готовой записи находится в `recording.py`, проверка акустики и дополнительная потоковая расшифровка — в `acoustic.py`, `echo.py` и `detect.py`. `demo_train.py` воспроизводит обучение на синтезе macOS, `check_demo.py` проверяет пример пользователя, `evaluate.py` считает метрики. Команда `.venv/bin/python demo_train.py` перезапишет демонстрационную модель и два демонстрационных WAV.
 
 ## Установка на другом Mac
 
@@ -134,11 +144,11 @@ python3.14 -m venv .venv
 mkdir -p models
 curl -fL https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip -o models/ru.zip
 unzip -qo models/ru.zip -d models
-sh mac/get_models.sh
-sh mac/build.sh
-.venv/bin/python check_demo.py
+sh scripts/get_models.sh
+sh apps/macos/build.sh
+.venv/bin/python -m tests.check_demo
 ```
 
-Если переносите только исходный код, восстановите аудиофайлы и акустические модели по командам в карточке датасета и выполните `.venv/bin/python train_echo.py` перед запуском проверки. Для синтеза нужен системный русский голос Milena. Скачанная модель указана в [каталоге Vosk](https://alphacephei.com/vosk/models).
+Если переносите только исходный код, восстановите аудиофайлы и акустические модели по командам в карточке датасета и выполните `.venv/bin/python -m training.train_echo` перед запуском проверки. Для синтеза нужен системный русский голос Milena. Скачанная модель указана в [каталоге Vosk](https://alphacephei.com/vosk/models).
 
 Источники моделей для готовой записи и разделения голосов приведены в документации [GigaAM v4](https://k2-fsa.github.io/sherpa/onnx/pretrained_models/offline-ctc/nemo/gigaam-v4.html) и [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/models.html). Скрипт загрузки сверяет SHA-256 весов.

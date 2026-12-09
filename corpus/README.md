@@ -49,17 +49,17 @@
 Команды выполняются из корня проекта на Mac. На этом ноутбуке WAV уже лежат в `data/voices`. Архив `corpus/voices.zip` содержит эти WAV и реестр. Для переноса достаточно распаковать архив в корень проекта.
 
 ```sh
-.venv/bin/python train_echo.py
-.venv/bin/python acoustic.py data/voices/train models/voices.npz --base models/demo.npz
-.venv/bin/python check_voices.py
-.venv/bin/python check_demo.py
+.venv/bin/python -m training.train_echo
+.venv/bin/python -m training.train_acoustic data/voices/train models/voices.npz --base models/demo.npz
+.venv/bin/python -m tests.check_voices
+.venv/bin/python -m tests.check_demo
 ```
 
 Чтобы обучиться исключительно на живых голосах, укажите другой путь и опустите аргумент `--base`.
 
 ```sh
-.venv/bin/python acoustic.py data/voices/train models/human-only.npz
-.venv/bin/python check_voices.py --acoustic models/human-only.npz
+.venv/bin/python -m training.train_acoustic data/voices/train models/human-only.npz
+.venv/bin/python -m tests.check_voices --acoustic models/human-only.npz
 ```
 
-Для восстановления набора по реестру можно запустить `.venv/bin/python fetch_voices.py`. Понадобятся сеть, системная утилита afconvert и sndfile-convert из libsndfile. На другом Mac последнюю можно установить командой `brew install libsndfile`. При ограничении частоты загрузок скрипт можно запустить повторно. Готовые WAV проверяются локально. Для восстановления синтетического начального набора на Mac с голосом Milena служит `.venv/bin/python demo_train.py`.
+Для восстановления набора по реестру можно запустить `.venv/bin/python -m training.fetch_voices`. Понадобятся сеть, системная утилита afconvert и sndfile-convert из libsndfile. На другом Mac последнюю можно установить командой `brew install libsndfile`. При ограничении частоты загрузок скрипт можно запустить повторно. Готовые WAV проверяются локально. Для восстановления синтетического начального набора на Mac с голосом Milena служит `.venv/bin/python -m training.demo_train`.

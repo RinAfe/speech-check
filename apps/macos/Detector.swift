@@ -40,7 +40,8 @@ enum Detector {
     static func analyze(_ wav: URL, project: URL) throws -> Phrase {
         let process = Process()
         process.executableURL = project.appendingPathComponent(".venv/bin/python")
-        process.arguments = [project.appendingPathComponent("detect.py").path, wav.path]
+        process.currentDirectoryURL = project
+        process.arguments = ["-m", "speechcheck", wav.path]
         let output = Pipe()
         process.standardOutput = output
         try process.run()

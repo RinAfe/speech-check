@@ -1,7 +1,12 @@
 """Проверка двух фраз через обычный потоковый распознаватель."""
 import wave
 
-from detect import AcousticModel, Model, PROJECT, SetLogLevel, analyze, confirm_single_word, decide, normalize
+from vosk import Model, SetLogLevel
+
+from speechcheck.acoustic import AcousticModel
+from speechcheck.echo import normalize
+from speechcheck.paths import LEXICON, PROJECT
+from speechcheck.streaming import analyze, confirm_single_word, decide
 
 
 def demo_pcm(name):
@@ -13,7 +18,7 @@ if __name__ == "__main__":
     SetLogLevel(-1)
     asr = Model(str(PROJECT / "models/vosk-model-small-ru-0.22"))
     audio = AcousticModel(PROJECT / "models/voices.npz")
-    words = {normalize(w) for w in (PROJECT / "words.txt").read_text().split()}
+    words = {normalize(w) for w in LEXICON.read_text().split()}
     clean = demo_pcm("negative.wav")
     pause = bytes(2 * 32000)  # Две секунды тишины в PCM16 при 16000 Гц.
     stream = clean + pause + demo_pcm("positive.wav")

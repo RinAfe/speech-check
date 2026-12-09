@@ -6,9 +6,10 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from acoustic import PROJECT, check_wav, features
-from demo_train import speak
-from echo import ONSET_SAMPLES, written_echo
+from speechcheck.acoustic import check_wav, features
+from speechcheck.echo import ONSET_SAMPLES, written_echo
+from speechcheck.paths import PROJECT
+from training.demo_train import speak
 
 WORDS = {
     "obscene": "хуесос хуебанан хуедудка хуемуха хуемайка хуёбус хуяшка хуялка хуишка хуюшка",

@@ -3,7 +3,8 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from acoustic import PROJECT, train
+from speechcheck.paths import PROJECT
+from training.train_acoustic import train
 
 # В каждой записи только одно слово. Нейтральный класс включает трудные созвучия.
 WORDS = {

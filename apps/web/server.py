@@ -5,11 +5,16 @@ import logging
 import threading
 import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
-from acoustic import AcousticModel, PROJECT, check_wav
-from detect import Model, SetLogLevel, normalize
-from recording import RecordingDetector
+from vosk import Model, SetLogLevel
 
+from speechcheck.acoustic import AcousticModel, check_wav
+from speechcheck.echo import normalize
+from speechcheck.paths import LEXICON, PROJECT
+from speechcheck.recording import RecordingDetector
+
+STATIC = Path(__file__).with_name("static")
 ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8")}
@@ -32,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, {"ready": True})
         elif self.path in ASSETS:
             name, mime = ASSETS[self.path]
-            self.reply(200, (PROJECT / "web" / name).read_bytes(), mime)
+            self.reply(200, (STATIC / name).read_bytes(), mime)
         else:
             self.send_error(404)
 
@@ -75,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     SetLogLevel(-1)
-    words = {normalize(word) for word in (PROJECT / "words.txt").read_text().split()}
+    words = {normalize(word) for word in LEXICON.read_text().split()}
     detector = RecordingDetector(Model(str(PROJECT / "models/vosk-model-small-ru-0.22")),
                                  AcousticModel(PROJECT / "models/voices.npz"), words)
     with ThreadingHTTPServer(("0.0.0.0", 8765), Handler) as server:

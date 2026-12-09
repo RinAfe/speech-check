@@ -4,8 +4,8 @@ from functools import lru_cache
 
 import numpy as np
 
-from acoustic import PROJECT, RATE, features
-
+from speechcheck.acoustic import RATE, features
+from speechcheck.paths import PROJECT
 
 ONSET_SAMPLES = round(0.22 * RATE)
 

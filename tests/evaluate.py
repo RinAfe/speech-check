@@ -4,8 +4,12 @@ import json
 import wave
 from pathlib import Path
 
-from detect import AcousticModel, Model, PROJECT, SetLogLevel, check_wav, normalize
-from recording import RecordingDetector
+from vosk import Model, SetLogLevel
+
+from speechcheck.acoustic import AcousticModel, check_wav
+from speechcheck.echo import normalize
+from speechcheck.paths import LEXICON, PROJECT
+from speechcheck.recording import RecordingDetector
 
 
 def overlap(a, b):
@@ -41,7 +45,7 @@ def main():
     SetLogLevel(-1)
     asr = Model(str(args.asr))
     acoustic = AcousticModel(args.acoustic)
-    words = {normalize(w) for w in (PROJECT / "words.txt").read_text().split()}
+    words = {normalize(w) for w in LEXICON.read_text().split()}
     detector = RecordingDetector(asr, acoustic, words)
     tp = fp = fn = reviews = 0
     rows = json.loads(args.manifest.read_text())

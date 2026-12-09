@@ -1,14 +1,14 @@
 **
 !Dockerfile
 !requirements.txt
-!acoustic.py
 !detect.py
-!echo.py
-!recording.py
-!server.py
-!words.txt
-!web/
-!web/**
+!speechcheck/
+!speechcheck/**
+!apps/
+apps/*
+!apps/__init__.py
+!apps/web/
+!apps/web/**
 !models/
 models/*
 !models/voices.npz
@@ -18,3 +18,5 @@ models/*
 !models/vosk-model-small-ru-0.22/
 !models/vosk-model-small-ru-0.22/**
 **/.DS_Store
+**/__pycache__
+**/*.pyc

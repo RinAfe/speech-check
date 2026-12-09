@@ -3,10 +3,14 @@ import wave
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from demo_train import speak
-from detect import AcousticModel, Model, PROJECT, SetLogLevel, analyze, annotate, normalize
-from echo import written_echo
+from vosk import Model, SetLogLevel
 
+from speechcheck.acoustic import AcousticModel
+from speechcheck.echo import normalize
+from speechcheck.echo import written_echo
+from speechcheck.paths import LEXICON, PROJECT
+from speechcheck.streaming import analyze, annotate
+from training.demo_train import speak
 
 if __name__ == "__main__":
     for form in ("хуестница", "кружка-хуеружка", "ХУЁБУКВА", "хуяблоки", "хуимашина"):
@@ -17,7 +21,7 @@ if __name__ == "__main__":
     SetLogLevel(-1)
     model = Model(str(PROJECT / "models/vosk-model-small-ru-0.22"))
     audio = AcousticModel(PROJECT / "models/voices.npz")
-    lexicon = {normalize(w) for w in (PROJECT / "words.txt").read_text().split()}
+    lexicon = {normalize(w) for w in LEXICON.read_text().split()}
     # Когда Vosk сохранил новое слово, правило должно отметить именно его интервал.
     result = {"text": "кружка хуеружка", "result": [
         {"word": "кружка", "conf": 1.0, "start": 0.0, "end": 0.4},

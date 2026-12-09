@@ -6,8 +6,10 @@ from difflib import SequenceMatcher
 import numpy as np
 import sherpa_onnx as sh
 
-from acoustic import PROJECT, RATE, check_wav
-from echo import normalize, written_echo
+from speechcheck.acoustic import RATE, check_wav
+from speechcheck.echo import normalize, written_echo
+from speechcheck.paths import PROJECT
+from speechcheck.streaming import BLOCK, analyze
 
 WEIGHTS = PROJECT / "models/speech"
 WORD = re.compile(r"[^\W_]+(?:[-‑][^\W_]+)*", re.UNICODE)
@@ -210,7 +212,7 @@ class RecordingDetector:
         self.lexicon = lexicon
         for filename in ("gigaam.onnx", "tokens.txt", "sherpa-onnx-reverb-diarization-v1/model.onnx", "titanet.onnx"):
             if not (WEIGHTS / filename).is_file():
-                raise FileNotFoundError(f"Нет {filename}. Выполните sh mac/get_models.sh")
+                raise FileNotFoundError(f"Нет {filename}. Выполните sh scripts/get_models.sh")
         self.asr = sh.OfflineRecognizer.from_nemo_ctc(
             model=str(WEIGHTS / "gigaam.onnx"), tokens=str(WEIGHTS / "tokens.txt"),
             feature_dim=64, num_threads=3)
@@ -224,7 +226,6 @@ class RecordingDetector:
         self.diarizer = sh.OfflineSpeakerDiarization(config)
 
     def analyze(self, pcm):
-        from detect import BLOCK, analyze
         samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768
         words = decode_words(self.asr, samples)
         words = refine_single(self.asr, words, samples, pcm, self.acoustic)

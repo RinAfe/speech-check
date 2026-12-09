@@ -1,14 +1,18 @@
-"""Полный прогон через движок приложения. Запуск: .venv/bin/python qa_recording.py"""
+"""Полный прогон через движок приложения. Запуск: .venv/bin/python -m tests.qa_recording"""
 import json
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import wave
 
+from vosk import Model, SetLogLevel
 import numpy as np
-from demo_train import speak
-from detect import AcousticModel, Model, PROJECT, RATE, SetLogLevel, normalize
-from recording import RecordingDetector, WORD, align_times, lexical
+
+from speechcheck.acoustic import AcousticModel, RATE
+from speechcheck.echo import normalize
+from speechcheck.paths import LEXICON, PROJECT
+from speechcheck.recording import RecordingDetector, WORD, align_times, lexical
+from training.demo_train import speak
 
 
 def read_pcm(path):
@@ -118,7 +122,7 @@ def run():
     align_times(primary, reference)
     assert [(w["start"], w["end"]) for w in primary] == [(w["start"], w["end"]) for w in reference]
     SetLogLevel(-1)
-    lexicon = (PROJECT / "words.txt").read_text().split()
+    lexicon = LEXICON.read_text().split()
     detector = RecordingDetector(Model(str(PROJECT / "models/vosk-model-small-ru-0.22")),
                                  AcousticModel(PROJECT / "models/voices.npz"), {normalize(w) for w in lexicon})
     cases = []
