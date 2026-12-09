@@ -1,0 +1,21 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #24273e; background: #f3f4f8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 39rem; margin: clamp(1.5rem, 8vh, 5rem) auto; padding: 2rem; background: white; border-radius: 1.4rem; box-shadow: 0 8px 36px #272c4c0d; }
+h1 { margin: 0; text-align: center; letter-spacing: -.04em; }
+.record { text-align: center; padding-top: 1.8rem; }
+button { font: inherit; cursor: pointer; }
+#mic { display: inline-grid; place-items: center; width: 5.2rem; height: 5.2rem; border-radius: 50%; border: 0; background: #504cac; color: white; }
+#mic svg { width: 2.1rem; height: 2.1rem; }
+#mic.recording { background: #b82e48; }
+#mic.recording svg { display: none; }
+#mic.recording .stop { width: 1.65rem; height: 1.65rem; border-radius: .25rem; background: white; }
+button:disabled { opacity: .6; cursor: wait; }
+#status, small { color: #545a70; }
+#result:not(:empty) { border-top: 1px solid #dfe1ea; margin-top: 1.5rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1rem; }
+.event { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .8rem 0; border-top: 1px solid #eee; }
+.event small { display: block; margin-top: .2rem; }
+.play { color: #38367b; background: #f0effb; border: 0; border-radius: .5rem; padding: .5rem .7rem; }
+@media (max-width: 42rem) { main { margin: 1rem; padding: 1.4rem; } }

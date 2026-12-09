@@ -1,0 +1,3864 @@
+{
+  "summary": {
+    "human_test": {
+      "TP": 5,
+      "FP": 2,
+      "FN": 2,
+      "edit_errors": 4,
+      "words": 15,
+      "clips": 15,
+      "reviews": 0
+    },
+    "human_train": {
+      "TP": 35,
+      "FP": 1,
+      "FN": 4,
+      "edit_errors": 5,
+      "words": 61,
+      "clips": 61,
+      "reviews": 2
+    },
+    "dictionary_tts": {
+      "TP": 60,
+      "FP": 11,
+      "FN": 19,
+      "edit_errors": 19,
+      "words": 79,
+      "clips": 79,
+      "reviews": 2
+    },
+    "phrases_tts": {
+      "TP": 14,
+      "FP": 2,
+      "FN": 2,
+      "edit_errors": 20,
+      "words": 102,
+      "clips": 52,
+      "reviews": 0
+    },
+    "ball_tts": {
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "edit_errors": 2,
+      "words": 21,
+      "clips": 6,
+      "reviews": 1
+    },
+    "ball_and_swear": {
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "edit_errors": 0,
+      "words": 6,
+      "clips": 1,
+      "reviews": 0
+    },
+    "noise_15dB": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "edit_errors": 1,
+      "words": 7,
+      "clips": 2,
+      "reviews": 0
+    },
+    "noise_5dB": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "edit_errors": 2,
+      "words": 7,
+      "clips": 2,
+      "reviews": 0
+    },
+    "silence": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "edit_errors": 0,
+      "words": 0,
+      "clips": 1,
+      "reviews": 0
+    },
+    "empty": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "edit_errors": 0,
+      "words": 0,
+      "clips": 1,
+      "reviews": 0
+    },
+    "noise_only": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "edit_errors": 0,
+      "words": 0,
+      "clips": 1,
+      "reviews": 0
+    },
+    "gain_0.1": {
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "edit_errors": 0,
+      "words": 5,
+      "clips": 2,
+      "reviews": 0
+    },
+    "gain_3.0": {
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "edit_errors": 0,
+      "words": 5,
+      "clips": 2,
+      "reviews": 0
+    },
+    "long_recording": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "edit_errors": 0,
+      "words": 57,
+      "clips": 1,
+      "reviews": 0
+    },
+    "echo": {
+      "TP": 0,
+      "FP": 1,
+      "FN": 2,
+      "edit_errors": 2,
+      "words": 4,
+      "clips": 2,
+      "reviews": 1
+    }
+  },
+  "dialogs": [
+    {
+      "expected_turns": [
+        0,
+        0
+      ],
+      "majority_voice_per_turn": [
+        1,
+        1
+      ],
+      "detected_ids": [
+        1
+      ],
+      "obscene_clip_intervals": 8,
+      "flag_in_interval": 8,
+      "flag_in_interval_with_turn_voice": 8,
+      "total_flags": 8,
+      "pass": true
+    },
+    {
+      "expected_turns": [
+        0,
+        1,
+        0
+      ],
+      "majority_voice_per_turn": [
+        1,
+        2,
+        1
+      ],
+      "detected_ids": [
+        1,
+        2
+      ],
+      "obscene_clip_intervals": 10,
+      "flag_in_interval": 10,
+      "flag_in_interval_with_turn_voice": 10,
+      "total_flags": 10,
+      "pass": true
+    },
+    {
+      "expected_turns": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "majority_voice_per_turn": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "detected_ids": [
+        1,
+        2,
+        3
+      ],
+      "obscene_clip_intervals": 13,
+      "flag_in_interval": 13,
+      "flag_in_interval_with_turn_voice": 13,
+      "total_flags": 13,
+      "pass": true
+    }
+  ],
+  "overlap": {
+    "expected_speakers": 2,
+    "overlap_seconds": 4.922625,
+    "detected_ids": [
+      1,
+      2
+    ],
+    "expected_flags": [
+      "блядь",
+      "пиздец",
+      "хуйня",
+      "ёбаный",
+      "пиздеть",
+      "пиздобол"
+    ],
+    "segments": [
+      {
+        "speaker": 1,
+        "start": 0,
+        "end": 1.84,
+        "text": "Береговойбатьпиздец",
+        "events": []
+      },
+      {
+        "speaker": 2,
+        "start": 2.07,
+        "end": 4.827,
+        "text": "Глядеть жила пёс пиздабол рубить",
+        "events": [
+          {
+            "word": "пиздабол",
+            "start": 3.793,
+            "end": 4.283,
+            "status": "flag",
+            "text_hit": true,
+            "reason": "обсценное слово в расшифровке GigaAM",
+            "speaker": 2
+          }
+        ]
+      },
+      {
+        "speaker": 1,
+        "start": 4.92,
+        "end": 7.77,
+        "text": "Блять пиздец Хуйня ебаный",
+        "events": [
+          {
+            "word": "блять",
+            "start": 4.92,
+            "end": 5.43,
+            "status": "flag",
+            "text_hit": true,
+            "reason": "обсценное слово в расшифровке GigaAM",
+            "speaker": 1
+          },
+          {
+            "word": "пиздец",
+            "start": 5.52,
+            "end": 6.18,
+            "status": "flag",
+            "text_hit": true,
+            "reason": "обсценное слово в расшифровке GigaAM",
+            "speaker": 1
+          },
+          {
+            "word": "хуйня",
+            "start": 6.51,
+            "end": 7.05,
+            "status": "flag",
+            "text_hit": true,
+            "reason": "обсценное слово в расшифровке GigaAM",
+            "speaker": 1
+          },
+          {
+            "word": "ебаный",
+            "start": 7.14,
+            "end": 7.77,
+            "status": "flag",
+            "text_hit": true,
+            "reason": "обсценное слово в расшифровке GigaAM",
+            "speaker": 1
+          }
+        ]
+      }
+    ]
+  },
+  "word_rule_examples": {
+    "true": [
+      "долбоёбом",
+      "уёбище",
+      "отъебись",
+      "проёб",
+      "ебланами",
+      "хуеружка",
+      "хуестница"
+    ],
+    "false": [
+      "это",
+      "подстрахуй",
+      "гребля",
+      "рубля",
+      "употреблять",
+      "жёванный",
+      "учебка"
+    ]
+  },
+  "failed_word_rules": [],
+  "failed_regressions": [],
+  "cases": [
+    {
+      "group": "human_test",
+      "expected_text": "береговой",
+      "transcript": "Береговой",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_test",
+      "expected_text": "глядеть",
+      "transcript": "Глядеть",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_test",
+      "expected_text": "жила",
+      "transcript": "Жила",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_test",
+      "expected_text": "копать",
+      "transcript": "Копать",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_test",
+      "expected_text": "ладья",
+      "transcript": "Ладия",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "human_test",
+      "expected_text": "пёс",
+      "transcript": "Pis",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "human_test",
+      "expected_text": "робот",
+      "transcript": "Робот",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_test",
+      "expected_text": "рубить",
+      "transcript": "Рубить",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_test",
+      "expected_text": "блядь",
+      "transcript": "Блять",
+      "expected_flags": [
+        "блядь"
+      ],
+      "flags": [
+        "блять"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "human_test",
+      "expected_text": "ебать",
+      "transcript": "Ебать",
+      "expected_flags": [
+        "ебать"
+      ],
+      "flags": [
+        "ебать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_test",
+      "expected_text": "пиздеть",
+      "transcript": "Пиздеть",
+      "expected_flags": [
+        "пиздеть"
+      ],
+      "flags": [
+        "пиздеть"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_test",
+      "expected_text": "пиздец",
+      "transcript": "Пиздец",
+      "expected_flags": [
+        "пиздец"
+      ],
+      "flags": [
+        "пиздец"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_test",
+      "expected_text": "пиздобол",
+      "transcript": "Пиздабол",
+      "expected_flags": [
+        "пиздобол"
+      ],
+      "flags": [
+        "пиздабол"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "human_test",
+      "expected_text": "хуйня",
+      "transcript": "Хуйня",
+      "expected_flags": [
+        "хуйня"
+      ],
+      "flags": [
+        "хуйня"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_test",
+      "expected_text": "ёбаный",
+      "transcript": "Ёбаный",
+      "expected_flags": [
+        "ебаный"
+      ],
+      "flags": [
+        "ебаный"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "бездна",
+      "transcript": "Бездна",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "бледный",
+      "transcript": "Бледный",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "блеять",
+      "transcript": "Блеть",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [
+        "блядь"
+      ],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "human_train",
+      "expected_text": "блюдце",
+      "transcript": "Блюдце",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "ботинок",
+      "transcript": "Ботинок",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "брат",
+      "transcript": "Брат",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "вечер",
+      "transcript": "Вечер",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "гладь",
+      "transcript": "Гладь",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "дверь",
+      "transcript": "Дверь",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "дом",
+      "transcript": "Дом",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "дом",
+      "transcript": "Дом",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "книга",
+      "transcript": "Книга",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "кузнец",
+      "transcript": "Кузнец",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "лес",
+      "transcript": "Лес",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "мир",
+      "transcript": "Мир",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "море",
+      "transcript": "Море",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "ночь",
+      "transcript": "Ночь",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "платье",
+      "transcript": "Платье",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "платье",
+      "transcript": "Платье",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "поле",
+      "transcript": "Поле",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "прут",
+      "transcript": "Прут",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "чай",
+      "transcript": "Чай",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "бля",
+      "transcript": "Бля",
+      "expected_flags": [
+        "бля"
+      ],
+      "flags": [
+        "бля"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "блядина",
+      "transcript": "Блдина",
+      "expected_flags": [
+        "блядина"
+      ],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "human_train",
+      "expected_text": "блядовать",
+      "transcript": "Бледовать",
+      "expected_flags": [
+        "блядовать"
+      ],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "human_train",
+      "expected_text": "блядский",
+      "transcript": "Блядский",
+      "expected_flags": [
+        "блядский"
+      ],
+      "flags": [
+        "блядский"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "блядство",
+      "transcript": "Блядство",
+      "expected_flags": [
+        "блядство"
+      ],
+      "flags": [
+        "блядство"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "блядь",
+      "transcript": "Блядь",
+      "expected_flags": [
+        "блядь"
+      ],
+      "flags": [
+        "блядь"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "блядь",
+      "transcript": "Блядь",
+      "expected_flags": [
+        "блядь"
+      ],
+      "flags": [
+        "блядь"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "выебать",
+      "transcript": "Выебать",
+      "expected_flags": [
+        "выебать"
+      ],
+      "flags": [
+        "выебать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "ебаный",
+      "transcript": "Ебаный",
+      "expected_flags": [
+        "ебаный"
+      ],
+      "flags": [
+        "ебаный"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "ебаться",
+      "transcript": "Ебаться",
+      "expected_flags": [
+        "ебаться"
+      ],
+      "flags": [
+        "ебаться"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "ебашить",
+      "transcript": "Ебашить",
+      "expected_flags": [
+        "ебашить"
+      ],
+      "flags": [
+        "ебашить"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "еблан",
+      "transcript": "Еблан",
+      "expected_flags": [
+        "еблан"
+      ],
+      "flags": [
+        "еблан"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "заёбывать",
+      "transcript": "Заебывать",
+      "expected_flags": [
+        "заебывать"
+      ],
+      "flags": [
+        "заебывать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "наебаться",
+      "transcript": "Наебаться",
+      "expected_flags": [
+        "наебаться"
+      ],
+      "flags": [
+        "наебаться"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "нахуй",
+      "transcript": "Нахуй",
+      "expected_flags": [
+        "нахуй"
+      ],
+      "flags": [
+        "нахуй"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "нахуя",
+      "transcript": "Нухуя",
+      "expected_flags": [
+        "нахуя"
+      ],
+      "flags": [],
+      "reviews": [
+        "хуйня"
+      ],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "human_train",
+      "expected_text": "охуевать",
+      "transcript": "Охуевать",
+      "expected_flags": [
+        "охуевать"
+      ],
+      "flags": [
+        "охуевать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "пиздобольство",
+      "transcript": "Пиздабольство",
+      "expected_flags": [
+        "пиздобольство"
+      ],
+      "flags": [
+        "пиздабольство"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "human_train",
+      "expected_text": "приебаться",
+      "transcript": "Приебаться",
+      "expected_flags": [
+        "приебаться"
+      ],
+      "flags": [
+        "приебаться"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "проебать",
+      "transcript": "Проебать",
+      "expected_flags": [
+        "проебать"
+      ],
+      "flags": [
+        "проебать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "разъебать",
+      "transcript": "Разъебать",
+      "expected_flags": [
+        "разъебать"
+      ],
+      "flags": [
+        "разъебать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "распиздеть",
+      "transcript": "Распиздеть",
+      "expected_flags": [
+        "распиздеть"
+      ],
+      "flags": [
+        "распиздеть"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "спиздить",
+      "transcript": "Спиздить",
+      "expected_flags": [
+        "спиздить"
+      ],
+      "flags": [
+        "спиздить"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "съебаться",
+      "transcript": "Съебаться",
+      "expected_flags": [
+        "съебаться"
+      ],
+      "flags": [
+        "съебаться"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "съебаться",
+      "transcript": "Съебаться",
+      "expected_flags": [
+        "съебаться"
+      ],
+      "flags": [
+        "съебаться"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "уёбок",
+      "transcript": "Уёбок",
+      "expected_flags": [
+        "уебок"
+      ],
+      "flags": [
+        "уебок"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "хуесос",
+      "transcript": "Хуесос",
+      "expected_flags": [
+        "хуесос"
+      ],
+      "flags": [
+        "хуесос"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "хуесос",
+      "transcript": "Хуесос",
+      "expected_flags": [
+        "хуесос"
+      ],
+      "flags": [
+        "хуесос"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "хуй",
+      "transcript": "Хуй",
+      "expected_flags": [
+        "хуй"
+      ],
+      "flags": [
+        "хуй"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "хуй",
+      "transcript": "Хуй",
+      "expected_flags": [
+        "хуй"
+      ],
+      "flags": [
+        "хуй"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "хуйло",
+      "transcript": "Хуйло",
+      "expected_flags": [
+        "хуйло"
+      ],
+      "flags": [
+        "хуйло"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "хуйнуть",
+      "transcript": "Хуйнуть",
+      "expected_flags": [
+        "хуйнуть"
+      ],
+      "flags": [
+        "хуйнуть"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "хули",
+      "transcript": "Хули",
+      "expected_flags": [
+        "хули"
+      ],
+      "flags": [
+        "хули"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "хуярить",
+      "transcript": "Хуярить",
+      "expected_flags": [
+        "хуярить"
+      ],
+      "flags": [
+        "хуярить"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "хуёво",
+      "transcript": "Хуёво",
+      "expected_flags": [
+        "хуево"
+      ],
+      "flags": [
+        "хуево"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "хуёк",
+      "transcript": "Хуёк",
+      "expected_flags": [
+        "хуек"
+      ],
+      "flags": [
+        "хуек"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "ёб",
+      "transcript": "Ёб",
+      "expected_flags": [
+        "еб"
+      ],
+      "flags": [
+        "еб"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "ёбаный",
+      "transcript": "Ёбаный",
+      "expected_flags": [
+        "ебаный"
+      ],
+      "flags": [
+        "ебаный"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "human_train",
+      "expected_text": "ёбнуть",
+      "transcript": "Ёбнуть",
+      "expected_flags": [
+        "ебнуть"
+      ],
+      "flags": [
+        "ебнуть"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "блядь",
+      "transcript": "Блядь",
+      "expected_flags": [
+        "блядь"
+      ],
+      "flags": [
+        "блядь"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "блядство",
+      "transcript": "Блядство",
+      "expected_flags": [
+        "блядство"
+      ],
+      "flags": [
+        "блядство"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "бля",
+      "transcript": "Бля",
+      "expected_flags": [
+        "бля"
+      ],
+      "flags": [
+        "бля"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "блять",
+      "transcript": "Блядь",
+      "expected_flags": [
+        "блять"
+      ],
+      "flags": [
+        "блядь"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебал",
+      "transcript": "ебал",
+      "expected_flags": [
+        "ебал"
+      ],
+      "flags": [
+        "ебал"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебала",
+      "transcript": "Ебало",
+      "expected_flags": [
+        "ебала"
+      ],
+      "flags": [
+        "ебало"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебали",
+      "transcript": "Ебали",
+      "expected_flags": [
+        "ебали"
+      ],
+      "flags": [
+        "ебали"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебать",
+      "transcript": "Ебать",
+      "expected_flags": [
+        "ебать"
+      ],
+      "flags": [
+        "ебать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебаный",
+      "transcript": "Ебаный",
+      "expected_flags": [
+        "ебаный"
+      ],
+      "flags": [
+        "ебаный"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебаная",
+      "transcript": "Ебаная",
+      "expected_flags": [
+        "ебаная"
+      ],
+      "flags": [
+        "ебаная"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебаное",
+      "transcript": "Ебануе",
+      "expected_flags": [
+        "ебаное"
+      ],
+      "flags": [
+        "ебануе"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебаные",
+      "transcript": "Ебаные",
+      "expected_flags": [
+        "ебаные"
+      ],
+      "flags": [
+        "ебаные"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебанный",
+      "transcript": "Ебанный",
+      "expected_flags": [
+        "ебанный"
+      ],
+      "flags": [
+        "ебанный"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебанная",
+      "transcript": "Ебанная",
+      "expected_flags": [
+        "ебанная"
+      ],
+      "flags": [
+        "ебанная"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебанное",
+      "transcript": "Ебанное",
+      "expected_flags": [
+        "ебанное"
+      ],
+      "flags": [
+        "ебанное"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебанные",
+      "transcript": "Ебаные",
+      "expected_flags": [
+        "ебанные"
+      ],
+      "flags": [
+        "ебаные"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебануться",
+      "transcript": "Ебануться",
+      "expected_flags": [
+        "ебануться"
+      ],
+      "flags": [
+        "ебануться"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебанулся",
+      "transcript": "Ебанулся",
+      "expected_flags": [
+        "ебанулся"
+      ],
+      "flags": [
+        "ебанулся"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебанутый",
+      "transcript": "Ебанутый",
+      "expected_flags": [
+        "ебанутый"
+      ],
+      "flags": [
+        "ебанутый"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "заебал",
+      "transcript": "Заебал",
+      "expected_flags": [
+        "заебал"
+      ],
+      "flags": [
+        "заебал"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "заебала",
+      "transcript": "Заебала",
+      "expected_flags": [
+        "заебала"
+      ],
+      "flags": [
+        "заебала"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "заебали",
+      "transcript": "Заебали",
+      "expected_flags": [
+        "заебали"
+      ],
+      "flags": [
+        "заебали"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "заебись",
+      "transcript": "Заебись",
+      "expected_flags": [
+        "заебись"
+      ],
+      "flags": [
+        "заебись"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "наебал",
+      "transcript": "Наебал",
+      "expected_flags": [
+        "наебал"
+      ],
+      "flags": [
+        "наебал"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "наебать",
+      "transcript": "Наебать",
+      "expected_flags": [
+        "наебать"
+      ],
+      "flags": [
+        "наебать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "нахуя",
+      "transcript": "Нахуя",
+      "expected_flags": [
+        "нахуя"
+      ],
+      "flags": [
+        "нахуя"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "нахуй",
+      "transcript": "Нахуй",
+      "expected_flags": [
+        "нахуй"
+      ],
+      "flags": [
+        "нахуй"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "нихуя",
+      "transcript": "Нихуя",
+      "expected_flags": [
+        "нихуя"
+      ],
+      "flags": [
+        "нихуя"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "охуел",
+      "transcript": "Охуел",
+      "expected_flags": [
+        "охуел"
+      ],
+      "flags": [
+        "охуел"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "охуеть",
+      "transcript": "Охуеть",
+      "expected_flags": [
+        "охуеть"
+      ],
+      "flags": [
+        "охуеть"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "охуенно",
+      "transcript": "Охуенно",
+      "expected_flags": [
+        "охуенно"
+      ],
+      "flags": [
+        "охуенно"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "пизда",
+      "transcript": "Пизда",
+      "expected_flags": [
+        "пизда"
+      ],
+      "flags": [
+        "пизда"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "пиздец",
+      "transcript": "Пиздец",
+      "expected_flags": [
+        "пиздец"
+      ],
+      "flags": [
+        "пиздец"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "пиздеть",
+      "transcript": "Пиздеть",
+      "expected_flags": [
+        "пиздеть"
+      ],
+      "flags": [
+        "пиздеть"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "пиздит",
+      "transcript": "Пиздит",
+      "expected_flags": [
+        "пиздит"
+      ],
+      "flags": [
+        "пиздит"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "пиздёж",
+      "transcript": "Пиздёж",
+      "expected_flags": [
+        "пиздеж"
+      ],
+      "flags": [
+        "пиздеж"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "пиздатый",
+      "transcript": "Пиздатый",
+      "expected_flags": [
+        "пиздатый"
+      ],
+      "flags": [
+        "пиздатый"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "распиздяй",
+      "transcript": "Распиздей",
+      "expected_flags": [
+        "распиздяй"
+      ],
+      "flags": [
+        "распиздей"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуй",
+      "transcript": "Хуй",
+      "expected_flags": [
+        "хуй"
+      ],
+      "flags": [
+        "хуй"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуя",
+      "transcript": "Фу",
+      "expected_flags": [
+        "хуя"
+      ],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуем",
+      "transcript": "Фум",
+      "expected_flags": [
+        "хуем"
+      ],
+      "flags": [],
+      "reviews": [
+        "хуем"
+      ],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуйня",
+      "transcript": "Хуйня",
+      "expected_flags": [
+        "хуйня"
+      ],
+      "flags": [
+        "хуйня"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуйни",
+      "transcript": "Хуйня",
+      "expected_flags": [
+        "хуйни"
+      ],
+      "flags": [
+        "хуйня"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуйню",
+      "transcript": "Хуйня",
+      "expected_flags": [
+        "хуйню"
+      ],
+      "flags": [
+        "хуйня"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуевый",
+      "transcript": "Хуевый",
+      "expected_flags": [
+        "хуевый"
+      ],
+      "flags": [
+        "хуевый"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "уебок",
+      "transcript": "Уёбок",
+      "expected_flags": [
+        "уебок"
+      ],
+      "flags": [
+        "уебок"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "съебался",
+      "transcript": "Съебался",
+      "expected_flags": [
+        "съебался"
+      ],
+      "flags": [
+        "съебался"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "проебать",
+      "transcript": "Проебать",
+      "expected_flags": [
+        "проебать"
+      ],
+      "flags": [
+        "проебать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебашить",
+      "transcript": "Ебашить",
+      "expected_flags": [
+        "ебашить"
+      ],
+      "flags": [
+        "ебашить"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "еблан",
+      "transcript": "Еблан",
+      "expected_flags": [
+        "еблан"
+      ],
+      "flags": [
+        "еблан"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебаться",
+      "transcript": "Ебаться",
+      "expected_flags": [
+        "ебаться"
+      ],
+      "flags": [
+        "ебаться"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "блядовать",
+      "transcript": "Бледовать",
+      "expected_flags": [
+        "блядовать"
+      ],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуярить",
+      "transcript": "Хуярить",
+      "expected_flags": [
+        "хуярить"
+      ],
+      "flags": [
+        "хуярить"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "распиздеть",
+      "transcript": "Распиздить",
+      "expected_flags": [
+        "распиздеть"
+      ],
+      "flags": [
+        "распиздить"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуёк",
+      "transcript": "Хуёк",
+      "expected_flags": [
+        "хуек"
+      ],
+      "flags": [
+        "хуек"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "заёбывать",
+      "transcript": "Заёбывать",
+      "expected_flags": [
+        "заебывать"
+      ],
+      "flags": [
+        "заебывать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "охуевать",
+      "transcript": "Охуевать",
+      "expected_flags": [
+        "охуевать"
+      ],
+      "flags": [
+        "охуевать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "блядина",
+      "transcript": "Бледина",
+      "expected_flags": [
+        "блядина"
+      ],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуйло",
+      "transcript": "Хуйла",
+      "expected_flags": [
+        "хуйло"
+      ],
+      "flags": [
+        "хуйла"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "пиздобольство",
+      "transcript": "Пиздабольство",
+      "expected_flags": [
+        "пиздобольство"
+      ],
+      "flags": [
+        "пиздабольство"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуйнуть",
+      "transcript": "Хуйнуть",
+      "expected_flags": [
+        "хуйнуть"
+      ],
+      "flags": [
+        "хуйнуть"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "спиздить",
+      "transcript": "Спиздить",
+      "expected_flags": [
+        "спиздить"
+      ],
+      "flags": [
+        "спиздить"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "приебаться",
+      "transcript": "Прибаться",
+      "expected_flags": [
+        "приебаться"
+      ],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хули",
+      "transcript": "Фули",
+      "expected_flags": [
+        "хули"
+      ],
+      "flags": [],
+      "reviews": [
+        "хули"
+      ],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "разъебать",
+      "transcript": "Разъебать",
+      "expected_flags": [
+        "разъебать"
+      ],
+      "flags": [
+        "разъебать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ебало",
+      "transcript": "Ебало",
+      "expected_flags": [
+        "ебало"
+      ],
+      "flags": [
+        "ебало"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "дохуя",
+      "transcript": "Дахуя",
+      "expected_flags": [
+        "дохуя"
+      ],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "съебаться",
+      "transcript": "Съебаться",
+      "expected_flags": [
+        "съебаться"
+      ],
+      "flags": [
+        "съебаться"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "наебаться",
+      "transcript": "Наебаться",
+      "expected_flags": [
+        "наебаться"
+      ],
+      "flags": [
+        "наебаться"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ёбнутый",
+      "transcript": "Ёбнутый",
+      "expected_flags": [
+        "ебнутый"
+      ],
+      "flags": [
+        "ебнутый"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ёбнуть",
+      "transcript": "Ёбнуть",
+      "expected_flags": [
+        "ебнуть"
+      ],
+      "flags": [
+        "ебнуть"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуёво",
+      "transcript": "Хуёво",
+      "expected_flags": [
+        "хуево"
+      ],
+      "flags": [
+        "хуево"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуесос",
+      "transcript": "Хуесс",
+      "expected_flags": [
+        "хуесос"
+      ],
+      "flags": [
+        "хуесс"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "выебать",
+      "transcript": "Выебать",
+      "expected_flags": [
+        "выебать"
+      ],
+      "flags": [
+        "выебать"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "похуизм",
+      "transcript": "Похозм",
+      "expected_flags": [
+        "похуизм"
+      ],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "выёбываться",
+      "transcript": "Выёбываться",
+      "expected_flags": [
+        "выебываться"
+      ],
+      "flags": [
+        "выебываться"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "ёб",
+      "transcript": "Ёб",
+      "expected_flags": [
+        "еб"
+      ],
+      "flags": [
+        "еб"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "хуячить",
+      "transcript": "Хуячить",
+      "expected_flags": [
+        "хуячить"
+      ],
+      "flags": [
+        "хуячить"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "dictionary_tts",
+      "expected_text": "блядский",
+      "transcript": "Блядский",
+      "expected_flags": [
+        "блядский"
+      ],
+      "flags": [
+        "блядский"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "это",
+      "transcript": "Это",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "это",
+      "transcript": "Это",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "вот это да",
+      "transcript": "Вот это да",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "вот это да",
+      "transcript": "Вот это да",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "зачем это мне",
+      "transcript": "Зачем это мне",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "зачем это мне",
+      "transcript": "Зачем это мне",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "в рамках задачи",
+      "transcript": "В рамках задачи",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "в рамках задачи",
+      "transcript": "В рамках задачи",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "жёванный крот",
+      "transcript": "Жёванный крот",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "жёванный крот",
+      "transcript": "Жёванный крот",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "жёны крота",
+      "transcript": "Жёны крота",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "жёны крота",
+      "transcript": "Жёны крота",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "кружка подружка",
+      "transcript": "Кружка-подружка",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 2
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "кружка подружка",
+      "transcript": "Кружка-подружка",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 2
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "подстрахуй меня",
+      "transcript": "Подстрахуй меня",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "подстрахуй меня",
+      "transcript": "Подстрахуй меня",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "корабля",
+      "transcript": "Корабля",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "корабля",
+      "transcript": "Корбля",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "рубля",
+      "transcript": "Рубля",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "рубля",
+      "transcript": "Рубля",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "бляха",
+      "transcript": "Бляха",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "бляха",
+      "transcript": "Бляха",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "песец",
+      "transcript": "Писец",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "песец",
+      "transcript": "Писец",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "потреблять",
+      "transcript": "Потреблять",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "потреблять",
+      "transcript": "УПотреблять",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "художник",
+      "transcript": "Художник",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "художник",
+      "transcript": "Художник",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "пирушка",
+      "transcript": "Перушка",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "пирушка",
+      "transcript": "Прушка",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "копать",
+      "transcript": "Копать",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "копать",
+      "transcript": "Копать",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "куй",
+      "transcript": "Ой",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "куй",
+      "transcript": "й",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 1
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "куй железо",
+      "transcript": "Куй железо",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "куй железо",
+      "transcript": "Куй железо",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "худой",
+      "transcript": "Худой",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "худой",
+      "transcript": "Худой",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "хулиган",
+      "transcript": "Хулиган",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "хулиган",
+      "transcript": "Хулиган",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 1,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "это нахуя",
+      "transcript": "Это нахуя",
+      "expected_flags": [
+        "нахуя"
+      ],
+      "flags": [
+        "нахуя"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "это нахуя",
+      "transcript": "Это нахуя",
+      "expected_flags": [
+        "нахуя"
+      ],
+      "flags": [
+        "нахуя"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "да на хуя мне это",
+      "transcript": "Да нахуя мне это",
+      "expected_flags": [
+        "нахуя"
+      ],
+      "flags": [
+        "нахуя"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 5,
+      "edit_errors": 2
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "да на хуя мне это",
+      "transcript": "Да нахуя мне это",
+      "expected_flags": [
+        "нахуя"
+      ],
+      "flags": [
+        "нахуя"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 5,
+      "edit_errors": 2
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "хуй потом пиздец потом блядь",
+      "transcript": "Хуй потом пиздец потом блять",
+      "expected_flags": [
+        "хуй",
+        "пиздец",
+        "блядь"
+      ],
+      "flags": [
+        "хуй",
+        "пиздец",
+        "блять"
+      ],
+      "reviews": [],
+      "TP": 2,
+      "FP": 1,
+      "FN": 1,
+      "words": 5,
+      "edit_errors": 1
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "хуй потом пиздец потом блядь",
+      "transcript": "Хуй потом пиздец потом блять",
+      "expected_flags": [
+        "хуй",
+        "пиздец",
+        "блядь"
+      ],
+      "flags": [
+        "хуй",
+        "пиздец",
+        "блять"
+      ],
+      "reviews": [],
+      "TP": 2,
+      "FP": 1,
+      "FN": 1,
+      "words": 5,
+      "edit_errors": 1
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "это ёбаный в рот",
+      "transcript": "Это ёбаный в рот",
+      "expected_flags": [
+        "ебаный"
+      ],
+      "flags": [
+        "ебаный"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 4,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "это ёбаный в рот",
+      "transcript": "Это ебаный в рот",
+      "expected_flags": [
+        "ебаный"
+      ],
+      "flags": [
+        "ебаный"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 4,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "это заебало",
+      "transcript": "Это заебало",
+      "expected_flags": [
+        "заебало"
+      ],
+      "flags": [
+        "заебало"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "это заебало",
+      "transcript": "Это заебало",
+      "expected_flags": [
+        "заебало"
+      ],
+      "flags": [
+        "заебало"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "хуй железо",
+      "transcript": "Хуй железа",
+      "expected_flags": [
+        "хуй"
+      ],
+      "flags": [
+        "хуй"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 1
+    },
+    {
+      "group": "phrases_tts",
+      "expected_text": "хуй железо",
+      "transcript": "Хуй железа",
+      "expected_flags": [
+        "хуй"
+      ],
+      "flags": [
+        "хуй"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 1
+    },
+    {
+      "group": "ball_tts",
+      "expected_text": "я и балл принцесс",
+      "transcript": "Я и балл принцесс",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 4,
+      "edit_errors": 0,
+      "rate": 150
+    },
+    {
+      "group": "ball_tts",
+      "expected_text": "я и балл принцесс",
+      "transcript": "Я и балл принцесс",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 4,
+      "edit_errors": 0,
+      "rate": 175
+    },
+    {
+      "group": "ball_tts",
+      "expected_text": "я и балл принцесс",
+      "transcript": "Я ебал принцесс",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [
+        "ебал"
+      ],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 4,
+      "edit_errors": 2,
+      "rate": 195
+    },
+    {
+      "group": "ball_tts",
+      "expected_text": "я ебал принцесс",
+      "transcript": "Я ебал принцесс",
+      "expected_flags": [
+        "ебал"
+      ],
+      "flags": [
+        "ебал"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0,
+      "rate": 150
+    },
+    {
+      "group": "ball_tts",
+      "expected_text": "я ебал принцесс",
+      "transcript": "Я ебал принцесс",
+      "expected_flags": [
+        "ебал"
+      ],
+      "flags": [
+        "ебал"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0,
+      "rate": 175
+    },
+    {
+      "group": "ball_tts",
+      "expected_text": "я ебал принцесс",
+      "transcript": "Я ебал принцесс",
+      "expected_flags": [
+        "ебал"
+      ],
+      "flags": [
+        "ебал"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0,
+      "rate": 195
+    },
+    {
+      "group": "ball_and_swear",
+      "expected_text": "я и балл принцесс потом пиздец",
+      "transcript": "Я и балл принцесс Потом пиздец",
+      "expected_flags": [
+        "пиздец"
+      ],
+      "flags": [
+        "пиздец"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 6,
+      "edit_errors": 0
+    },
+    {
+      "group": "noise_15dB",
+      "expected_text": "это обычный разговор",
+      "transcript": "Это обычный разговор",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0
+    },
+    {
+      "group": "noise_5dB",
+      "expected_text": "это обычный разговор",
+      "transcript": "Это обычный разговор",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0
+    },
+    {
+      "group": "noise_15dB",
+      "expected_text": "да нахуя мне это",
+      "transcript": "Да нахуа мне это",
+      "expected_flags": [
+        "нахуя"
+      ],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 4,
+      "edit_errors": 1
+    },
+    {
+      "group": "noise_5dB",
+      "expected_text": "да нахуя мне это",
+      "transcript": "Да нашо не это",
+      "expected_flags": [
+        "нахуя"
+      ],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 4,
+      "edit_errors": 2
+    },
+    {
+      "group": "silence",
+      "expected_text": "",
+      "transcript": "",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 0,
+      "edit_errors": 0
+    },
+    {
+      "group": "empty",
+      "expected_text": "",
+      "transcript": "",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 0,
+      "edit_errors": 0
+    },
+    {
+      "group": "noise_only",
+      "expected_text": "",
+      "transcript": "",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 0,
+      "edit_errors": 0
+    },
+    {
+      "group": "gain_0.1",
+      "expected_text": "это жёванный крот",
+      "transcript": "Это жёванный крот",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0
+    },
+    {
+      "group": "gain_3.0",
+      "expected_text": "это жёванный крот",
+      "transcript": "Это жёванный крот",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 3,
+      "edit_errors": 0
+    },
+    {
+      "group": "gain_0.1",
+      "expected_text": "это хуй",
+      "transcript": "Это хуй",
+      "expected_flags": [
+        "хуй"
+      ],
+      "flags": [
+        "хуй"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "gain_3.0",
+      "expected_text": "это хуй",
+      "transcript": "Это хуй",
+      "expected_flags": [
+        "хуй"
+      ],
+      "flags": [
+        "хуй"
+      ],
+      "reviews": [],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "words": 2,
+      "edit_errors": 0
+    },
+    {
+      "group": "long_recording",
+      "expected_text": "это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор это обычный разговор",
+      "transcript": "Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор Это обычный разговор",
+      "expected_flags": [],
+      "flags": [],
+      "reviews": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "words": 57,
+      "edit_errors": 0
+    },
+    {
+      "group": "echo",
+      "expected_text": "лестница хуестница",
+      "transcript": "Лестница хуесница",
+      "expected_flags": [
+        "хуестница"
+      ],
+      "flags": [
+        "хуесница"
+      ],
+      "reviews": [],
+      "TP": 0,
+      "FP": 1,
+      "FN": 1,
+      "words": 2,
+      "edit_errors": 1
+    },
+    {
+      "group": "echo",
+      "expected_text": "кружка хуеружка",
+      "transcript": "Кружка хмерушка",
+      "expected_flags": [
+        "хуеружка"
+      ],
+      "flags": [],
+      "reviews": [
+        "мир ушко"
+      ],
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "words": 2,
+      "edit_errors": 1
+    }
+  ]
+}

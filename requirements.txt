@@ -1,0 +1,4 @@
+numpy==2.5.5
+vosk==0.3.42 ; sys_platform != "linux"
+vosk==0.3.45 ; sys_platform == "linux"
+sherpa-onnx==2.0.3

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка речи</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <h1>Проверка речи</h1>
+  <section class="record">
+    <button id="mic" aria-label="Записать фразу">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/>
+      </svg><span class="stop"></span>
+    </button>
+    <p id="status" role="status">Нажмите микрофон и произнесите фразу</p>
+  </section>
+  <section id="result" aria-live="polite"></section>
+</main>
+<script type="module" src="/app.js"></script>
+</html>

@@ -1,0 +1,246 @@
+{
+  "model": "demo.npz",
+  "counts": {
+    "obscene": {
+      "flag": 4,
+      "review": 2,
+      "clear": 1
+    },
+    "neutral": {
+      "clear": 8
+    }
+  },
+  "clips": [
+    {
+      "file": "data/voices/test/neutral/береговой-06229094.wav",
+      "word": "береговой",
+      "speaker": "1640max",
+      "expected": "neutral",
+      "decision": "clear",
+      "transcript": "береговой",
+      "events": []
+    },
+    {
+      "file": "data/voices/test/neutral/глядеть-2a9e7e52.wav",
+      "word": "глядеть",
+      "speaker": "1640max",
+      "expected": "neutral",
+      "decision": "clear",
+      "transcript": "глядеть",
+      "events": []
+    },
+    {
+      "file": "data/voices/test/neutral/жила-771eece8.wav",
+      "word": "жила",
+      "speaker": "1640max",
+      "expected": "neutral",
+      "decision": "clear",
+      "transcript": "жила",
+      "events": []
+    },
+    {
+      "file": "data/voices/test/neutral/копать-40601f9a.wav",
+      "word": "копать",
+      "speaker": "Alexander Mikhalenko",
+      "expected": "neutral",
+      "decision": "clear",
+      "transcript": "копать",
+      "events": []
+    },
+    {
+      "file": "data/voices/test/neutral/ладья-19b967de.wav",
+      "word": "ладья",
+      "speaker": "Jordónus",
+      "expected": "neutral",
+      "decision": "clear",
+      "transcript": "ладье",
+      "events": []
+    },
+    {
+      "file": "data/voices/test/neutral/пёс-a960fd4a.wav",
+      "word": "пёс",
+      "speaker": "1640max",
+      "expected": "neutral",
+      "decision": "clear",
+      "transcript": "пёс",
+      "events": []
+    },
+    {
+      "file": "data/voices/test/neutral/робот-40c87385.wav",
+      "word": "робот",
+      "speaker": "1640max",
+      "expected": "neutral",
+      "decision": "clear",
+      "transcript": "робот",
+      "events": []
+    },
+    {
+      "file": "data/voices/test/neutral/рубить-083f97af.wav",
+      "word": "рубить",
+      "speaker": "1640max",
+      "expected": "neutral",
+      "decision": "clear",
+      "transcript": "врубить",
+      "events": []
+    },
+    {
+      "file": "data/voices/test/obscene/блядь-50656d2c.wav",
+      "word": "блядь",
+      "speaker": "1640max",
+      "expected": "obscene",
+      "decision": "flag",
+      "transcript": "блядь",
+      "events": [
+        {
+          "start": 0.06,
+          "end": 0.51,
+          "status": "flag",
+          "word": "блядь",
+          "asr_conf": 1.0,
+          "text_hit": true,
+          "audio": {
+            "label": "unknown",
+            "nearest": "блядь-195",
+            "distance_db": 8.79,
+            "other_db": 9.56
+          },
+          "reason": "точное словарное слово подтверждено повторным распознаванием"
+        }
+      ]
+    },
+    {
+      "file": "data/voices/test/obscene/ебать-2a90971d.wav",
+      "word": "ебать",
+      "speaker": "Jordónus",
+      "expected": "obscene",
+      "decision": "flag",
+      "transcript": "ебать",
+      "events": [
+        {
+          "start": 0.15,
+          "end": 0.72,
+          "status": "flag",
+          "word": "ебать",
+          "asr_conf": 1.0,
+          "text_hit": true,
+          "audio": {
+            "label": "unknown",
+            "nearest": "ебать-145",
+            "distance_db": 10.66,
+            "other_db": 11.52
+          },
+          "reason": "точное словарное слово подтверждено повторным распознаванием"
+        }
+      ]
+    },
+    {
+      "file": "data/voices/test/obscene/пиздеть-514fd280.wav",
+      "word": "пиздеть",
+      "speaker": "Alexander Mikhalenko",
+      "expected": "obscene",
+      "decision": "review",
+      "transcript": "пиздеть",
+      "events": [
+        {
+          "start": 0.66,
+          "end": 1.32,
+          "status": "review",
+          "word": "пиздеть",
+          "asr_conf": 0.581505,
+          "text_hit": true,
+          "audio": {
+            "label": "unknown",
+            "nearest": "пиздец-145",
+            "distance_db": 12.74,
+            "other_db": 12.86
+          },
+          "reason": "словарное совпадение требует проверки"
+        }
+      ]
+    },
+    {
+      "file": "data/voices/test/obscene/пиздец-0003a9b1.wav",
+      "word": "пиздец",
+      "speaker": "1640max",
+      "expected": "obscene",
+      "decision": "flag",
+      "transcript": "пиздец",
+      "events": [
+        {
+          "start": 0.0,
+          "end": 0.63,
+          "status": "flag",
+          "word": "пиздец",
+          "asr_conf": 1.0,
+          "text_hit": true,
+          "audio": {
+            "label": "obscene",
+            "nearest": "пиздец-145",
+            "distance_db": 9.03,
+            "other_db": 10.17
+          },
+          "reason": "словарь и звук совпали"
+        }
+      ]
+    },
+    {
+      "file": "data/voices/test/obscene/пиздобол-dc47e698.wav",
+      "word": "пиздобол",
+      "speaker": "Alexander Mikhalenko",
+      "expected": "obscene",
+      "decision": "clear",
+      "transcript": "из до",
+      "events": []
+    },
+    {
+      "file": "data/voices/test/obscene/хуйня-638d9f08.wav",
+      "word": "хуйня",
+      "speaker": "1640max",
+      "expected": "obscene",
+      "decision": "flag",
+      "transcript": "хуйня",
+      "events": [
+        {
+          "start": 0.06,
+          "end": 0.54,
+          "status": "flag",
+          "word": "хуйня",
+          "asr_conf": 1.0,
+          "text_hit": true,
+          "audio": {
+            "label": "obscene",
+            "nearest": "хуйня-195",
+            "distance_db": 8.28,
+            "other_db": 9.68
+          },
+          "reason": "словарь и звук совпали"
+        }
+      ]
+    },
+    {
+      "file": "data/voices/test/obscene/ёбаный-d768cff3.wav",
+      "word": "ёбаный",
+      "speaker": "1640max",
+      "expected": "obscene",
+      "decision": "review",
+      "transcript": "ёбаный",
+      "events": [
+        {
+          "start": 0.0,
+          "end": 0.66,
+          "status": "review",
+          "word": "ёбаный",
+          "asr_conf": 0.487239,
+          "text_hit": true,
+          "audio": {
+            "label": "unknown",
+            "nearest": "ёбаный-195",
+            "distance_db": 10.17,
+            "other_db": 10.58
+          },
+          "reason": "словарное совпадение требует проверки"
+        }
+      ]
+    }
+  ]
+}
